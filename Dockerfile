@@ -4,19 +4,24 @@ FROM alpine:3.17 as ovpn-musl
 RUN apk add --no-cache \
     autoconf \
     automake \
+    build-base \
     curl \
     go \
+    libcap-ng-dev \
+    libnl3-dev \
     libtool \
     linux-headers \
     linux-pam-dev \
+    lz4-dev \
     lzo-dev \
     make \
     openssl-dev \
     patch \
+    pkgconfig \
     unzip
 
 # Patch & build OpenVPN
-ARG OPENVPN_VERSION=2.6.3
+ARG OPENVPN_VERSION=2.7.10
 
 RUN curl -L "https://github.com/OpenVPN/openvpn/archive/v${OPENVPN_VERSION}.zip" -o openvpn.zip \
     && unzip openvpn.zip \
@@ -32,7 +37,7 @@ RUN patch -p1 < aws.patch \
     && make
 
 # Build openvpn with glibc
-FROM debian:11-slim as ovpn-glibc
+FROM debian:bookworm-slim as ovpn-glibc
 
 RUN apt-get update \
     && apt-get --no-install-recommends -y install \
@@ -40,20 +45,24 @@ RUN apt-get update \
       automake \
       ca-certificates \
       curl \
+      libcap-ng-dev \
       liblz4-dev \
       liblzo2-dev \
+      libnl-3-dev \
+      libnl-genl-3-dev \
       libpam0g-dev \
       libssl-dev \
       libtool \
       make \
       patch \
       gcc \
+      pkg-config \
       unzip \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 # Patch & build OpenVPN
-ARG OPENVPN_VERSION=2.6.3
+ARG OPENVPN_VERSION=2.7.10
 
 RUN curl -L "https://github.com/OpenVPN/openvpn/archive/v${OPENVPN_VERSION}.zip" -o openvpn.zip \
     && unzip openvpn.zip \

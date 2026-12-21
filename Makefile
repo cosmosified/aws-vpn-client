@@ -6,7 +6,7 @@
 #
 # Usage:
 #   make                       # build everything (default OPENVPN_VERSION)
-#   make OPENVPN_VERSION=2.6.3  # build against a different patched version
+#   make OPENVPN_VERSION=2.7.10  # build against a different patched version
 #   make openvpn               # build only the patched OpenVPN binary
 #   make client                # build only the Go CLI
 #   make check-deps            # verify required tooling is installed
@@ -15,7 +15,7 @@
 # Requires Homebrew packages: openssl@3, lzo, lz4, autoconf, automake, libtool, pkg-config
 #   brew install openssl@3 lzo lz4 autoconf automake libtool pkg-config
 
-OPENVPN_VERSION ?= 2.7.4
+OPENVPN_VERSION ?= 2.7.10
 
 # --- Layout -----------------------------------------------------------------
 BUILD_DIR    := build

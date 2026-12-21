@@ -6,7 +6,8 @@ cd /home/vpn/app
 OUT_DIR=./build
 OUT_BIN=aws-vpn-client
 
-rm -rf "$OUT_DIR/{$OUT_BIN,openvpn-*}"
+mkdir -p "$OUT_DIR"
+rm -rf "$OUT_DIR/$OUT_BIN" "$OUT_DIR"/openvpn-*
 cp ../openvpn-musl "$OUT_DIR/"
 cp ../openvpn-glibc "$OUT_DIR/"
 
